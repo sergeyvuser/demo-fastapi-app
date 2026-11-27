@@ -44,6 +44,9 @@ export default defineConfig({
     setupFiles: ['./src/testing/setup.ts'],
   },
   build: {
+    // A font never becomes a data: URL, however small its subset: the CSP's
+    // font-src is 'self' alone. Everything else keeps Vite's default limit.
+    assetsInlineLimit: (file) => (/\.woff2?$/.test(file) ? false : undefined),
     rolldownOptions: {
       // One bundle: no chunk can go missing after a deploy, so the stale-chunk
       // problem is deleted rather than handled. A dynamic import() is inlined

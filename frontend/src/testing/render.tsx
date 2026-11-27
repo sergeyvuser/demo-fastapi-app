@@ -6,7 +6,7 @@ import type { ReactNode } from 'react'
 import { I18nextProvider } from 'react-i18next'
 
 import type { Language } from '../i18n/language'
-import { theme } from '../theme'
+import { cssVariablesResolver, theme } from '../theme'
 import { createTestI18n } from './i18n'
 
 type Rendered = RenderResult & {
@@ -28,7 +28,9 @@ export function renderWithProviders(ui: ReactNode, language: Language = 'en'): R
     ...render(
       <I18nextProvider i18n={instance}>
         <QueryClientProvider client={queryClient}>
-          <MantineProvider theme={theme}>{ui}</MantineProvider>
+          <MantineProvider theme={theme} cssVariablesResolver={cssVariablesResolver}>
+            {ui}
+          </MantineProvider>
         </QueryClientProvider>
       </I18nextProvider>,
     ),

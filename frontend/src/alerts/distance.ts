@@ -58,12 +58,13 @@ export function distanceTo(
   }
 }
 
-// Green means "this rule is being met right now", whichever way the price had
-// to go for that. Not "the price is above the Threshold": the two disagree for
-// every `price_below` Alert, and colouring by side would paint a satisfied
-// rule red under the green band on its own axis. Grey when there is nothing to
-// measure, or when the socket is down and the number is no longer moving.
-export function distanceColor(distance: Distance | null, stale: boolean): 'green' | 'red' | 'gray' {
+// Signal (ServiceNow orange) means "this rule is being met right now",
+// whichever way the price had to go for that. Not "the price is above the
+// Threshold": the two disagree for every `price_below` Alert. Not green either:
+// green is the price going up on the same card. A rule not met yet is the
+// normal case — waiting, not a failure — so it is grey, as it is when there is
+// nothing to measure or the socket is down and the number no longer moves.
+export function distanceColor(distance: Distance | null, stale: boolean): 'signal' | 'gray' {
   if (distance === null || stale) return 'gray'
-  return distance.holds ? 'green' : 'red'
+  return distance.holds ? 'signal' : 'gray'
 }

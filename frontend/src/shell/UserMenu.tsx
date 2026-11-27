@@ -21,7 +21,9 @@ export function UserMenu() {
     <Menu position="bottom-end" width={220}>
       <Menu.Target>
         <ActionIcon variant="subtle" radius="xl" size="lg" aria-label={t('shell.userMenu')}>
-          <Avatar size={32} color="aurora" name={me?.username} />
+          {/* Wasabi with dark text: the one filled spot of brand colour on the
+              blue header */}
+          <Avatar size={32} variant="filled" color="wasabi" name={me?.username} />
         </ActionIcon>
       </Menu.Target>
       <Menu.Dropdown>

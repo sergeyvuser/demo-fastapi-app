@@ -14,8 +14,14 @@ type DayChangeProps = Props & {
   caption?: boolean
 }
 
-// Tabular figures, or every Tick nudges whatever sits beside the number.
-const FIGURES = { fontVariantNumeric: 'tabular-nums' } as const
+// Tabular figures, or every Tick nudges whatever sits beside the number — in
+// the monospace face, where every digit is one width by construction, and
+// `tabular-nums` for a fallback face that is not. Exported for the other
+// numbers that sit beside a price: the Threshold on the axis and the chart.
+export const FIGURES = {
+  fontFamily: 'var(--mantine-font-family-monospace)',
+  fontVariantNumeric: 'tabular-nums',
+} as const
 
 // A socket that should be live and is not. The number stays where it is —
 // blanking it would throw away what the person knew a second ago — but it is

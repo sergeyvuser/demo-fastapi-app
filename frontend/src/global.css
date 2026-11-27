@@ -1,0 +1,8 @@
+/* The focus ring in the link colour, not the primary fill: Wasabi is 1.8:1 on
+   white, the link teal 6.1:1, and inside the blue header the link variable is
+   re-pointed to lime (theme.ts, CHROME_VARIABLES). */
+.mantine-focus-auto:focus-visible,
+.mantine-focus-always:focus,
+.mantine-focus-always:focus-visible {
+  outline-color: var(--mantine-color-anchor);
+}

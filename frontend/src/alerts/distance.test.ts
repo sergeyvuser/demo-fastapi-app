@@ -70,26 +70,26 @@ describe('the distance axis', () => {
 })
 
 describe('the colour of the distance', () => {
-  it('is green for an `above` Alert that is satisfied', () => {
+  it('is signal for an `above` Alert that is satisfied', () => {
     // the price is over the Threshold — the side an `above` rule waits for
     const distance = distanceTo('price_above', '70000', '71000')
 
     expect(distance?.holds).toBe(true)
-    expect(distanceColor(distance, false)).toBe('green')
+    expect(distanceColor(distance, false)).toBe('signal')
   })
 
-  it('is green for a `below` Alert that is satisfied', () => {
+  it('is signal for a `below` Alert that is satisfied', () => {
     // the price is *under* the Threshold, and that is the satisfied case:
-    // colouring by side would make this one red
+    // colouring by side would leave this one grey
     const distance = distanceTo('price_below', '70000', '69000')
 
     expect(distance?.holds).toBe(true)
-    expect(distanceColor(distance, false)).toBe('green')
+    expect(distanceColor(distance, false)).toBe('signal')
   })
 
-  it('is red for either Condition while it does not hold', () => {
-    expect(distanceColor(distanceTo('price_above', '70000', '69000'), false)).toBe('red')
-    expect(distanceColor(distanceTo('price_below', '70000', '71000'), false)).toBe('red')
+  it('is grey for either Condition while it does not hold: waiting is not a failure', () => {
+    expect(distanceColor(distanceTo('price_above', '70000', '69000'), false)).toBe('gray')
+    expect(distanceColor(distanceTo('price_below', '70000', '71000'), false)).toBe('gray')
   })
 
   it('counts a price exactly at the Threshold as satisfied, like the server', () => {

@@ -8,7 +8,7 @@ import { resolvedLanguage } from '../i18n/language'
 import { useNow } from '../i18n/now'
 import { formatExact, formatTimeOfDayOrDate, useInstant } from '../i18n/time'
 import { CoinMark } from '../prices/CoinMark'
-import { DayChange, Price, useStale } from '../prices/Price'
+import { DayChange, FIGURES, Price, useStale } from '../prices/Price'
 import { useQuote, useSymbols } from '../prices/store'
 import { AnchorLink } from '../shell/links'
 import { distanceColor, distanceTo, type Distance } from './distance'
@@ -30,10 +30,11 @@ const OWN_CLICKS = 'a, button, [role="menu"], [role="menuitem"]'
 
 // The colour of each Status that gets a badge. Active gets none: it is the
 // normal case, and a badge on every healthy card would be noise that hides
-// the three that matter.
+// the three that matter. Paused is grey, not yellow: yellow is Signal, "the
+// rule holds right now", on the same card. Completed did its job — the brand.
 const STATUS_COLOR = {
-  paused: 'yellow',
-  completed: 'blue',
+  paused: 'gray',
+  completed: 'wasabi',
   expired: 'gray',
 } as const satisfies Record<Exclude<AlertStatus, 'active'>, string>
 
@@ -79,7 +80,8 @@ export function AlertCard({
       style={{
         opacity: dimmed ? 0.7 : undefined,
         cursor: 'pointer',
-        borderColor: selected ? 'var(--mantine-primary-color-filled)' : undefined,
+        // the link colour, not the Wasabi fill, which does not show on white
+        borderColor: selected ? 'var(--mantine-color-anchor)' : undefined,
       }}
       data-testid="alert-card"
       data-selected={selected || undefined}
@@ -107,7 +109,7 @@ export function AlertCard({
               )}
               {withdrawn && (
                 <Tooltip label={t('alerts.withdrawn.explained')} multiline w={240} withArrow>
-                  <Badge size="xs" variant="light" color="orange">
+                  <Badge size="xs" variant="light" color="red">
                     {t('alerts.withdrawn.badge')}
                   </Badge>
                 </Tooltip>
@@ -260,7 +262,7 @@ function CooldownUntilBadge({ alert }: { alert: Alert }) {
       <Badge
         size="xs"
         variant="light"
-        color="grape"
+        color="wait"
         // Wrapping, not Mantine's default ellipsis: the time is the whole
         // badge, so it is the one thing that must not be cut. The Status slot
         // is as wide as the card minus the price and the controls — about
@@ -372,7 +374,7 @@ function DistanceAxis({
           left={above ? '50%' : 0}
           w="50%"
           h={4}
-          style={{ borderRadius: 2, background: 'var(--mantine-color-green-light)' }}
+          style={{ borderRadius: 2, background: 'var(--mantine-color-signal-light)' }}
         />
         <Box
           pos="absolute"
@@ -402,7 +404,15 @@ function DistanceAxis({
             style={{
               borderRadius: '50%',
               border: '2px solid var(--mantine-color-body)',
-              background: `var(--mantine-color-${color}-filled)`,
+              // Signal while the rule holds; the ink while it waits, so the
+              // dot is still the darkest thing on the axis; dimmed once the
+              // number stops moving
+              background:
+                color === 'signal'
+                  ? 'var(--mantine-color-signal-filled)'
+                  : stale
+                    ? 'var(--mantine-color-dimmed)'
+                    : 'var(--mantine-color-text)',
             }}
           />
         )}
@@ -412,7 +422,7 @@ function DistanceAxis({
           left="50%"
           fz={10}
           c="dimmed"
-          style={{ transform: 'translateX(-50%)', whiteSpace: 'nowrap' }}
+          style={{ ...FIGURES, transform: 'translateX(-50%)', whiteSpace: 'nowrap' }}
         >
           {threshold}
         </Text>

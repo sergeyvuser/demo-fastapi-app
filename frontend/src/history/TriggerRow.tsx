@@ -39,7 +39,7 @@ export function TriggerRow({ trigger }: { trigger: Trigger }) {
           <Group gap={6} wrap="wrap" style={{ minWidth: 0 }}>
             <Text fw={700}>{trigger.symbol}</Text>
             {noChat && (
-              <Badge size="xs" variant="light" color="orange">
+              <Badge size="xs" variant="light" color="red">
                 {t('history.noChat.badge')}
               </Badge>
             )}

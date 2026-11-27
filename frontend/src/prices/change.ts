@@ -24,10 +24,11 @@ export function dayChange(price: string | null, reference: string | null): DayCh
   return { ratio, direction: ratio > 0 ? 'up' : ratio < 0 ? 'down' : 'flat' }
 }
 
-// The colour each direction is painted in. Mantine's own `green`/`red`
-// resolve per colour scheme; the brand palette is deliberately not one of
-// them (`aurora` was picked away from the semantic green). The sign in the
-// text carries the same meaning for anyone who cannot tell the two apart.
+// The colour each direction is painted in. `green`/`red` resolve per colour
+// scheme, and inside the blue header to lighter values (theme.ts). Wasabi, the
+// brand green, is never a number's colour, so the two do not compete. The sign
+// in the text carries the same meaning for anyone who cannot tell green from
+// red.
 export const DIRECTION_COLOR = {
   up: 'green',
   down: 'red',

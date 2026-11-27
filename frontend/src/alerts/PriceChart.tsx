@@ -8,20 +8,25 @@ import { $api } from '../api/client'
 import { formatPrice, formatThreshold } from '../i18n/format'
 import { resolvedLanguage } from '../i18n/language'
 import { formatTimeOfDay } from '../i18n/time'
+import { FIGURES } from '../prices/Price'
 import { usePrecision, useSampledPrice } from '../prices/store'
 import { hourTicks, priceAxis, toPoints, type PriceTick, type TickKind } from './chart'
 
 const HEIGHT = 240
 
-// One line, of closes, in the brand colour.
-const SERIES = [{ name: 'close', color: 'aurora.6' }]
+// One line, of closes, in the link colour: teal on light, lime on dark. Not
+// the Wasabi fill, which is 1.8:1 on white.
+const SERIES = [{ name: 'close', color: 'var(--mantine-color-anchor)' }]
 
 // What each named value is painted in: its own line's colour, so the number
-// on the axis and the line across the plot read as one thing.
+// on the axis and the line across the plot read as one thing. The Threshold
+// is Signal, the colour of "the rule holds" on the card it belongs to.
+const THRESHOLD_COLOR = 'var(--mantine-color-signal-filled)'
+const LIVE_COLOR = 'var(--mantine-color-dimmed)'
 const LABEL_COLOR: Record<TickKind, string> = {
   round: 'currentColor',
-  threshold: 'var(--mantine-color-red-6)',
-  live: 'var(--mantine-color-gray-6)',
+  threshold: THRESHOLD_COLOR,
+  live: LIVE_COLOR,
 }
 
 type Props = {
@@ -98,9 +103,14 @@ function Plot({ symbol, threshold, candles }: PlotProps) {
 
   const referenceLines = []
   if (threshold !== null) {
-    referenceLines.push({ y: threshold, color: 'red.6', strokeDasharray: '6 4', strokeWidth: 1.5 })
+    referenceLines.push({
+      y: threshold,
+      color: THRESHOLD_COLOR,
+      strokeDasharray: '6 4',
+      strokeWidth: 1.5,
+    })
   }
-  if (live !== null) referenceLines.push({ y: live, color: 'gray.6', strokeWidth: 1 })
+  if (live !== null) referenceLines.push({ y: live, color: LIVE_COLOR, strokeWidth: 1 })
 
   return (
     <LineChart
@@ -149,6 +159,7 @@ function Plot({ symbol, threshold, candles }: PlotProps) {
               fontSize={11}
               fontWeight={kind === 'round' ? 400 : 700}
               fill={LABEL_COLOR[kind]}
+              style={FIGURES}
               data-kind={kind}
             >
               {label({ value, kind })}

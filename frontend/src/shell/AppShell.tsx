@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { useSession } from '../api/session'
 import { useSymbolsFeed } from '../prices/feed'
 import { STRIP_HEIGHT, TickerStrip } from '../prices/TickerStrip'
+import { CHROME, CHROME_VARIABLES } from '../theme'
 import { ColorSchemeToggle } from './ColorSchemeToggle'
 import { PublicFooter, SignedInFooter } from './Footer'
 import { AnchorLink, ButtonLink } from './links'
@@ -23,9 +24,16 @@ export function AppShell() {
 
   return (
     <MantineAppShell header={{ height: HEADER_HEIGHT + STRIP_HEIGHT }} padding="md">
-      <MantineAppShell.Header>
+      {/* Infinite Blue in both schemes. The variables re-point Mantine's own
+          text, dimmed, green/red and subtle-button colours for everything in
+          the header, so nothing inside needs a prop of its own. */}
+      <MantineAppShell.Header
+        bg={CHROME.header}
+        c={CHROME.text}
+        style={{ ...CHROME_VARIABLES, borderBottom: 'none' }}
+      >
         <Header />
-        <Box bg="var(--mantine-color-default-hover)">
+        <Box bg={CHROME.strip}>
           <Container size={1440} p={0}>
             <TickerStrip />
           </Container>
@@ -102,7 +110,8 @@ function NavItem({ to, label }: { to: '/alerts' | '/history'; label: string }) {
       px="xs"
       variant="subtle"
       color="gray"
-      // the router's own active state, restyled: filled in the brand colour
+      // the router's own active state, restyled: the light variant, which the
+      // header re-points to a lighter Infinite Blue
       activeProps={{ variant: 'light', color: undefined }}
     >
       {label}

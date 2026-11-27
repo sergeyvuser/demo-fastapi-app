@@ -1,5 +1,10 @@
 import '@mantine/core/styles.css'
 import '@mantine/notifications/styles.css'
+// The faces theme.ts names. Variable, so one file per script covers every
+// weight; split by unicode-range, so a page downloads only the scripts it shows.
+import '@fontsource-variable/onest'
+import '@fontsource-variable/jetbrains-mono'
+import './global.css'
 
 import { MantineProvider } from '@mantine/core'
 import { Notifications } from '@mantine/notifications'
@@ -15,7 +20,7 @@ import { i18n } from './i18n'
 import { startRealtime } from './realtime/socket'
 import { createSessionRouter } from './router'
 import { startTracing } from './telemetry/tracing'
-import { colorSchemeManager, theme } from './theme'
+import { colorSchemeManager, cssVariablesResolver, theme } from './theme'
 
 // Before the first render, not from inside it: every page load starts with a
 // refresh, and the Landing has no reason to be the one that triggers it. The
@@ -35,6 +40,7 @@ createRoot(document.getElementById('root')!).render(
       <QueryClientProvider client={queryClient}>
         <MantineProvider
           theme={theme}
+          cssVariablesResolver={cssVariablesResolver}
           colorSchemeManager={colorSchemeManager}
           defaultColorScheme="auto"
         >
